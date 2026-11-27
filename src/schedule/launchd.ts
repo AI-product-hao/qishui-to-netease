@@ -130,6 +130,7 @@ export function buildLaunchdPlist(options: LaunchdScheduleOptions): string {
     cliScript,
     'sync',
     options.input,
+    '--only-new',
     '--min-score',
     String(options.minScore),
   ];

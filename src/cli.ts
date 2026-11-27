@@ -82,6 +82,7 @@ program
   .option('-i, --interactive', '遇到 60-84 分中置信度曲目时在终端手动确认', false)
   .option('--min-score <number>', '自动收藏的最低匹配分数（0-100）', '85')
   .option('--force', '忽略本地增量状态，重新检查全部源曲目', false)
+  .option('--only-new', '严格仅同步上次运行后新加入汽水的曲目（自动跳过所有历史已处理曲目，包括已删除/未匹配/待复核）', false)
   .option('--limit <number>', '本次最多处理的未同步曲目数量（适合小批量试跑）')
   .option('--delay-min <ms>', 'API 请求最小间隔毫秒数', '800')
   .option('--delay-max <ms>', 'API 请求最大间隔毫秒数', '1600')
@@ -96,6 +97,7 @@ program
         interactive: Boolean(opts.interactive),
         minScore: Number(opts.minScore ?? 85),
         force: Boolean(opts.force),
+        onlyNew: Boolean(opts.onlyNew),
         limit: opts.limit ? Number(opts.limit) : undefined,
         delayMinMs: Number(opts.delayMin ?? 800),
         delayMaxMs: Number(opts.delayMax ?? 1600),

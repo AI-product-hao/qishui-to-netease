@@ -154,6 +154,7 @@ describe('macOS launchd schedule generator', () => {
     });
 
     expect(plist).toContain('<string>com.qishui-to-netease.sync</string>');
+    expect(plist).toContain('<string>--only-new</string>');
     expect(plist).toContain('<key>Weekday</key>\n    <integer>0</integer>');
     expect(plist).toContain('<key>Hour</key>\n    <integer>10</integer>');
     expect(plist).toContain('https://qishui.douyin.com/s/abc/?a=1&amp;b=2');

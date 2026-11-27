@@ -174,9 +174,11 @@ export async function runSync(
 
   const tracksToProcess: SourceTrack[] = [];
   for (const track of playlist.tracks) {
-    if (!options.force && stateStore.isCompleted(track.sourceId)) {
-      summary.skippedByState += 1;
-      continue;
+    if (!options.force) {
+      if (options.onlyNew ? stateStore.hasSeen(track.sourceId) : stateStore.isCompleted(track.sourceId)) {
+        summary.skippedByState += 1;
+        continue;
+      }
     }
     tracksToProcess.push(track);
   }
@@ -224,6 +226,21 @@ export async function runSync(
           }
         } else {
           summary.needsReview.push(match);
+          if (!options.dryRun) {
+            stateStore.set({
+              sourceId: track.sourceId,
+              sourceTitle: track.title,
+              sourceArtists: track.artists,
+              neteaseId: match.best.song.id,
+              neteaseTitle: match.best.song.name,
+              neteaseArtists: match.best.song.artists,
+              score: chosenScore,
+              status: 'needs_review',
+              target: options.like ? 'like' : 'playlist',
+              playlistName: options.like ? undefined : options.playlistName,
+              updatedAt: new Date().toISOString(),
+            });
+          }
           log(
             pc.yellow(
               `  ${progress} [待复核 ${chosenScore}分] ${track.title} -> ${match.best.song.name} - ${match.best.song.artists.join('/')}`,

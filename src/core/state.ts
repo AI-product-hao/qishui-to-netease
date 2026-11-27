@@ -26,6 +26,10 @@ export class SyncStateStore {
     return rec?.status === 'synced' || rec?.status === 'already_exists';
   }
 
+  hasSeen(sourceId: string): boolean {
+    return Boolean(this.state.records[sourceId]);
+  }
+
   set(record: SyncRecord): void {
     this.state.records[record.sourceId] = record;
   }

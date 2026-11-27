@@ -59,7 +59,7 @@ export interface SyncRecord {
   neteaseTitle?: string;
   neteaseArtists?: string[];
   score: number;
-  status: 'synced' | 'already_exists' | 'skipped' | 'unmatched';
+  status: 'synced' | 'already_exists' | 'needs_review' | 'skipped' | 'unmatched';
   target: 'like' | 'playlist' | 'dry-run';
   playlistName?: string;
   updatedAt: string;
@@ -93,6 +93,8 @@ export interface SyncOptions {
   minScore: number;
   /** Ignore local sync state and re-check all source tracks */
   force: boolean;
+  /** Strictly skip ANY track previously seen in local state (even unmatched/needs_review), syncing only brand-new additions */
+  onlyNew?: boolean;
   /** Optional max number of unsynced tracks to process in one run */
   limit?: number;
   /** Delay range between API requests in ms */
